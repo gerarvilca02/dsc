@@ -1,0 +1,45 @@
+{
+  "client_id": "CLI-1001",
+  "fecha_campana": "2026-11-22",
+  "estado": "borrador",
+  "numero": 2,
+  "correo": {
+    "campana_id": "LLM-33",
+    "asunto": "Una invitación para tu próxima estadía",
+    "apertura": "Hola, Alma. Posada Demo Lumbre tiene una propuesta especial para acompañar tus planes de viaje.",
+    "cta": "Consulta los detalles de esta campaña.",
+    "fuentes": [
+      "MAN-03",
+      "MAN-05",
+      "MAN-06",
+      "MAN-17"
+    ],
+    "cuerpo": "Hola, Alma.\n\nHola, Alma. Posada Demo Lumbre tiene una propuesta especial para acompañar tus planes de viaje.\n\nPosada Demo Lumbre · 20 % de descuento. Alojamiento estándar desde S/ 300. Ahorro máximo S/ 100. Alimentación y traslados excluidos.\nVigencia: 2026-11-01 al 2026-11-30. pago presencial en Perú.\nProductos participantes: Crédito Horizonte, Crédito Cumbre. Segmentos: Preferente, Patrimonial.\nuna por cliente adulto y campaña. No acumulable. cupo total sintético de 100 beneficios por campaña, sujeto a disponibilidad.\n\nConsulta los detalles de esta campaña."
+  },
+  "prompt_visual": "Fotografía horizontal 3:2 de una mujer ficticia de 34 años, viajando sola, en el vestíbulo de un hotel acogedor y contemporáneo, junto a una maleta de mano, mientras realiza el registro de llegada con una actitud relajada y expectante. Acción principal ubicada en el tercio izquierdo, encuadre a media distancia, zona de seguridad alrededor del rostro y las manos, tercio derecho despejado para composición posterior. Iluminación natural cálida de mañana entrando por ventanales, ambiente elegante y sereno, estilo fotográfico editorial realista, colores neutros y detalles sutiles de hospitalidad. Sin texto incrustado, logotipos de terceros, marcas visibles, cupones, gráficos promocionales, aeropuerto, alimentos, vehículos, traslados ni otras personas identificables.",
+  "fuentes_visuales": [
+    "VIS-07",
+    "VIS-01",
+    "VIS-02",
+    "VIS-03"
+  ],
+  "traza_visual": [
+    {
+      "tool": "buscar_directrices",
+      "pregunta": "Directrices visuales para crear un prompt fotográfico de un correo de campaña hotelera: uso de atributos autorizados, representación de una mujer adulta de 34 años, encuadre, iluminación, acción y exclusiones. La escena debe evitar nombres o IDs de clientes.",
+      "categoria": "visual",
+      "ids": [
+        "VIS-07",
+        "VIS-01",
+        "VIS-02",
+        "VIS-03"
+      ],
+      "distancias": [
+        0.3305598497390747,
+        0.3708733320236206,
+        0.42550361156463623,
+        0.4283936023712158
+      ]
+    }
+  ]
+}
