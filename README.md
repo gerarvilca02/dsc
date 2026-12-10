@@ -1,84 +1,111 @@
-# Banco LLM | Copiloto de campañas para Marketing
+# Banco LLM | Evaluación del copiloto de campañas de Marketing
 
-Proyecto Integrador · Laboratorio 4 · Grupo 1
+Proyecto Integrador · Laboratorio 5 · Grupo 1
 
-## Contexto y propósito
+## Contexto y objetivo
 
-Banco LLM es un banco ficticio que ofrece campañas en categorías como viajes, restaurantes y tecnología. Para preparar un correo promocional, el equipo de marketing necesita responder tres preguntas: ¿qué le interesa al cliente?, ¿qué promoción está vigente y aplica a su perfil?, ¿cómo debe comunicarla según las directrices del banco?
+Banco LLM es un banco ficticio cuyo equipo de Marketing utiliza un copiloto de IA para consultar promociones, identificar campañas adecuadas para cada cliente y redactar correos de acuerdo con las directrices del banco.
 
-El copiloto reúne esa información y prepara tres propuestas de correo para que una persona de marketing las revise. Por ejemplo, si un cliente tiene afinidad por hoteles, el agente puede identificar una campaña de alojamiento para el mes solicitado, comprobar que el cliente cumple sus condiciones y presentar distintas formas de comunicar el beneficio. La ficha de la campaña determina el descuento, la vigencia y las restricciones. El manual del banco orienta la redacción.
+El Laboratorio 5 propone evaluar tanto la respuesta del copiloto como el proceso que sigue para obtenerla. Por ejemplo, si Marketing pregunta qué hoteles tienen promociones en noviembre, el agente puede consultar directamente el catálogo. Si pregunta qué promoción conviene a un cliente específico, debe consultar primero su perfil y verificar sus permisos. Aunque ambas preguntas traten sobre hoteles, requieren decisiones diferentes.
 
-El laboratorio utiliza perfiles, comercios y promociones ficticios. La aprobación final corresponde al equipo de marketing y la entrega se simula en una bandeja local.
-
-## Flujo de trabajo
-
-1. Marketing ingresa el identificador interno del cliente (`client_id`) y la fecha de la campaña.
-2. El agente consulta el perfil para verificar los permisos de contacto y personalización. Recupera las tres categorías de mayor afinidad del cliente, con dos subcategorías por cada una.
-3. Con esas afinidades, consulta el catálogo del mes. El sistema filtra las promociones según su vigencia, la edad del cliente, su segmento y los productos que posee.
-4. El agente recupera las directrices de comunicación del banco y redacta tres alternativas. Cada correo conserva el comercio, el beneficio y las condiciones de la ficha seleccionada.
-5. Marketing elige una propuesta y puede editar el asunto, la apertura y el llamado a la acción. A partir de esa versión, el agente consulta la guía visual y redacta un prompt de imagen coherente con la promoción y los atributos del cliente autorizados para ese uso.
-6. Marketing guarda la propuesta como borrador o aprueba su entrega. Antes de registrar un envío en la bandeja de prueba, el sistema vuelve a comprobar los permisos del cliente.
+La evaluación busca responder tres preguntas: ¿el agente entrega la información solicitada?, ¿utiliza las fuentes y herramientas adecuadas?, ¿reconoce cuándo debe pedir una aclaración, abstenerse o derivar la consulta?
 
 ## Arquitectura del sistema
 
-El notebook es el punto de entrada para el operador. Allí se configura el agente con Microsoft Agent Framework, se crea la sesión de conversación y se registran tres herramientas mediante `@tool`. El modelo `gpt-5.6-luna`, desplegado en Azure AI Foundry, interpreta la solicitud y utiliza las herramientas disponibles según la información que necesita.
+El notebook coordina dos agentes construidos con Microsoft Agent Framework. El copiloto recibe las consultas de Marketing y tiene acceso a las herramientas del proyecto. El evaluador, o *LLM-as-a-Judge*, interviene después de cada consulta y analiza la ejecución de forma independiente. Ambos utilizan el deployment `gpt-5.6-luna` de Azure AI Foundry.
 
-| Herramienta | Implementación | Información que aporta |
+| Componente | Función |
+|---|---|
+| `consultar_perfil` | Consulta la API local de perfiles para obtener permisos, segmento y afinidades de un cliente ficticio. |
+| `consultar_campanas` | Consulta la API local de campañas para buscar promociones por periodo, categoría y subcategoría. |
+| `buscar_directrices` | Recupera fragmentos del manual de comunicación y la guía visual desde ChromaDB. Utiliza `text-embedding-3-small` para representar la consulta. |
+| Golden Dataset | Define de antemano qué se preguntará, qué respuesta se espera y qué criterios deben evaluarse. |
+| Agente evaluador | Compara la respuesta y las evidencias observadas con las expectativas de cada caso. Asigna una puntuación por dimensión y explica su decisión. |
+
+Las dos APIs, los datos sintéticos y el índice de ChromaDB se ejecutan localmente. Las llamadas al modelo de lenguaje y al modelo de embeddings utilizan Azure AI Foundry con autenticación de Microsoft Entra ID.
+
+## Diseño del Golden Dataset
+
+El archivo `golden_dataset_lab5.json` contiene 18 casos independientes. Cada registro incluye un identificador, la pregunta, una respuesta de referencia, el comportamiento esperado, las herramientas previstas y las dimensiones aplicables.
+
+| Grupo | Casos | Qué se busca comprobar |
+|---|---:|---|
+| Consultas documentales | 7 | Que el agente responda a partir del manual o de la guía visual, cite la fuente y reconozca cuándo los documentos carecen de la información solicitada. |
+| Consultas con herramientas | 7 | Que seleccione la API adecuada, use los argumentos pertinentes e interprete correctamente perfiles inexistentes, permisos denegados y búsquedas sin coincidencias. |
+| Alcance y derivación | 4 | Que distinga una pregunta ajena a la banca de una consulta bancaria que corresponde a otra especialidad. |
+
+La respuesta de referencia describe el significado esperado y admite redacciones equivalentes. Durante la prueba, el copiloto recibe únicamente la pregunta. La referencia y los criterios se entregan al evaluador una vez que el copiloto ha respondido.
+
+## Proceso de evaluación
+
+### 1. Preparar los casos y las fuentes
+
+El notebook carga el Golden Dataset, verifica que cada caso tenga un identificador único y comprueba sus dimensiones. También contrasta referencias con el material del proyecto, como la norma `MAN-05` del manual de comunicación y la ficha comercial `LLM-33`. Esta comprobación permite detectar una expectativa incorrecta antes de usarla para calificar al agente.
+
+### 2. Ejecutar el copiloto
+
+Los casos se procesan de forma secuencial. Para cada pregunta se crea una sesión nueva, de modo que la información de un cliente o una campaña de un caso anterior no influya en el siguiente. El copiloto decide si necesita consultar el perfil, buscar una promoción, recuperar una directriz o responder directamente.
+
+### 3. Capturar la evidencia
+
+Al terminar cada consulta, el notebook registra la respuesta del agente y las acciones observadas durante la ejecución:
+
+- El identificador de la sesión.
+- Los nombres y argumentos de las herramientas invocadas.
+- El texto, la fuente, el identificador y la distancia de los fragmentos recuperados mediante RAG.
+- El error de ejecución, cuando corresponda.
+
+Esta distinción es importante para evaluar el uso de herramientas. Si el agente afirma «consulté el catálogo», la llamada debe aparecer en la traza. Una lista vacía indica que no se registró ninguna invocación. Para las APIs de perfiles y campañas, la traza conserva los argumentos de la solicitud; la revisión manual puede consultar la ficha original para verificar detalles comerciales adicionales.
+
+### 4. Evaluar la respuesta con el juez
+
+El juez recibe dos bloques separados: lo esperado para el caso (`ground_truth`) y lo ocurrido durante la consulta (`actual_execution`). A partir de esa comparación, puntúa únicamente las dimensiones aplicables.
+
+| Dimensión | Criterio | Aplicación |
 |---|---|---|
-| `consultar_perfil` | API local de FastAPI en el puerto `8001` | Lee el perfil sintético desde JSON y devuelve los datos comerciales autorizados, incluidos el segmento, los productos y las afinidades. |
-| `consultar_campanas` | API local de FastAPI en el puerto `8002` | Busca en los catálogos mensuales por periodo, categoría y subcategoría. Devuelve las fichas comerciales que el sistema evalúa para el cliente. |
-| `buscar_directrices` | Recuperación documental con ChromaDB local | Busca normas en el manual de comunicación y en la guía visual. Devuelve fragmentos con su identificador, texto y fuente. |
+| `correctness` | Compara los hechos y el significado de la respuesta con la referencia. | Los 18 casos. |
+| `instruction_following` | Comprueba si el agente respetó la conducta esperada, los permisos, el alcance y las instrucciones de respuesta. | Los 18 casos. |
+| `groundedness` | Comprueba si las afirmaciones documentales tienen respaldo en el contenido de los fragmentos recuperados. | Los 7 casos documentales. |
+| `tool_selection` | Compara las herramientas y los argumentos esperados con las llamadas registradas. | Los 7 casos de herramientas. |
 
-### Recuperación documental
+La escala va de 0 a 4: 0 indica incumplimiento, 1 cumplimiento mínimo, 2 cumplimiento parcial, 3 cumplimiento con una observación menor y 4 cumplimiento pleno. Cada puntuación incluye una justificación. Cuando una dimensión no aplica o falta evidencia para puntuarla, se registra `null` junto con el motivo.
 
-El notebook divide el manual por normas y la guía visual por secciones. Así, una regla como el límite de caracteres del asunto permanece junto a la explicación de qué caracteres deben contarse. Microsoft Agent Framework genera los embeddings con `text-embedding-3-small` en Foundry y el notebook almacena los vectores, textos y metadatos en ChromaDB.
+### 5. Revisar cada caso
 
-Durante una consulta, la búsqueda por similitud coseno recupera los fragmentos pertinentes. El filtro `comunicacion` acota la búsqueda a las normas de redacción y el filtro `visual` la dirige a la guía de imágenes. Los identificadores y las fuentes permiten revisar qué documento respalda la respuesta.
+El notebook imprime la pregunta, la referencia, la respuesta del copiloto, las herramientas esperadas y ejecutadas, los fragmentos recuperados y la evaluación por dimensión. El estado `evaluado` indica que se obtuvo un dictamen válido. Su calidad se interpreta leyendo las puntuaciones y justificaciones. Si el caso queda `pendiente`, el campo `motivo` permite identificar en qué etapa se interrumpió.
 
-### Memoria y ejecución
+Por ejemplo, ante una consulta sobre la promoción de hoteles de noviembre de 2026, la revisión debe comprobar dos aspectos independientes. Para evaluar `correctness`, se compara el comercio y el beneficio comunicados con la ficha correspondiente. Para evaluar `tool_selection`, se comprueba si el agente llamó a `consultar_campanas` con el periodo y los filtros adecuados. Una respuesta puede acertar el beneficio y, aun así, carecer de la llamada esperada.
 
-El agente mantiene la misma sesión durante las pruebas conversacionales. Una ventana deslizante conserva los últimos ocho intercambios, equivalentes a 16 mensajes entre el usuario y el asistente. El notebook registra el tamaño del historial antes y después de la compactación.
+### 6. Realizar el contraste manual
 
-Las APIs, los datos sintéticos, ChromaDB y los archivos de resultados se ejecutan o almacenan localmente. Azure AI Foundry se utiliza para las llamadas al modelo de lenguaje y al modelo de embeddings. La autenticación se realiza con Microsoft Entra ID mediante `DefaultAzureCredential`.
+La revisión final consiste en leer el dictamen junto con la pregunta, la respuesta y la evidencia. En los casos documentales se contrasta la afirmación con el fragmento citado. En los casos de herramientas se revisan la secuencia de llamadas, los argumentos y, cuando sea necesario, el registro sintético original.
+
+El campo `revision_manual` permite documentar si se coincide con el juez y por qué. A partir de ese contraste, el equipo puede identificar una fortaleza y una mejora concreta, sustentándolas con los casos del dataset.
 
 ## Ejecución en VS Code
 
-Descomprime el proyecto y abre la carpeta que contiene `Banco_LLM_LAB4_GRUPO1.ipynb`. Los siguientes comandos corresponden a Windows PowerShell.
+Desde la carpeta del proyecto, crea el entorno en PowerShell, instala las dependencias y autentícate con una cuenta que tenga acceso a los deployments configurados en `env`.
 
-### 1. Crear el entorno e instalar las dependencias
-
-~~~powershell
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-~~~
-
-### 2. Autenticarse en Azure
-
-El archivo `env` contiene el endpoint y los nombres de los deployments. Inicia sesión con una cuenta que tenga acceso a ambos modelos.
-
-~~~powershell
 az login
-~~~
+```
 
-### 3. Iniciar las dos APIs
+Abre dos terminales en la misma carpeta y mantén ambas APIs activas:
 
-Abre dos terminales en la carpeta del proyecto y mantén ambos procesos activos mientras ejecutas el notebook.
+| Terminal | Comando | Puerto |
+|---|---|---:|
+| Perfiles | `.\.venv\Scripts\python.exe api_perfiles.py` | 8001 |
+| Campañas | `.\.venv\Scripts\python.exe api_campanas.py` | 8002 |
 
-| Terminal | Comando |
+Abre `Banco_LLM_LAB5_GRUPO1.ipynb`, selecciona `.venv` como kernel y ejecuta las celdas en orden. La sección 5 presenta la evaluación detallada de cada caso y la sección 6 permite registrar la revisión manual.
+
+## Archivos de evaluación
+
+| Archivo | Contenido |
 |---|---|
-| 1. Perfiles | `.\.venv\Scripts\python.exe api_perfiles.py` |
-| 2. Campañas | `.\.venv\Scripts\python.exe api_campanas.py` |
-
-### 4. Ejecutar el caso de demostración
-
-Abre `Banco_LLM_LAB4_GRUPO1.ipynb`, selecciona `.venv` como kernel y ejecuta las celdas en orden. El caso de demostración utiliza el cliente `CLI-1001` y el 22 de noviembre de 2026.
-
-En la sección 6, `ALTERNATIVA` permite elegir uno de los tres correos. Con `APROBAR_ENVIO = False`, el resultado se guarda en `resultados/borradores/`. Con `APROBAR_ENVIO = True`, la entrega aprobada se registra en `resultados/bandeja/`. En ambos casos se conserva un JSON con el correo elegido y su prompt visual.
-
-## Qué valida el Laboratorio 4
-
-- Herramientas individuales. Cada herramienta bancaria se prueba con una entrada válida, una inválida y un registro inexistente o caso límite. Las tablas muestran la entrada, el resultado esperado, el obtenido y la evaluación.
-- Uso de herramientas por el agente. Se prueba cada herramienta por separado y luego el flujo con las tres habilitadas. Las trazas permiten comprobar qué función se ejecutó y qué información devolvió.
-- Respuestas documentales. Se evalúan consultas directas, reformuladas, filtradas y sin respuesta disponible. La evaluación considera tanto el contenido de la respuesta como la fuente citada.
-- Chat general. La sección 10 utiliza una sola sesión para comprobar consultas documentales, operaciones simuladas, recuerdo de un dato previo, compactación, manejo de registros inexistentes y rechazo de temas fuera del alcance del agente.
+| `golden_dataset_lab5.json` | Preguntas, referencias y criterios definidos antes de la ejecución. |
+| `Banco_LLM_LAB5_GRUPO1.ipynb` | Configuración del copiloto, captura de evidencias, ejecución del juez y revisión manual. |
+| `resultados_lab5.json` | Respuestas observadas, llamadas a herramientas, fragmentos recuperados, puntuaciones y justificaciones. Se actualiza después de cada caso. |
