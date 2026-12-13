@@ -1,0 +1,313 @@
+{
+  "caso": "04_integrado",
+  "pregunta": "ENCARGO de Marketing. Para el cliente del turno anterior, vuelve a consultar su perfil, busca las campañas de sus tres afinidades de noviembre de 2026 y elige la de hoteles. Consulta las directrices de comunicación para el asunto y redacta un correo breve con beneficio, mínimo, tope, restricciones y vigencia. Fuera del correo indica el client_id, ID de campaña y fuentes del manual. No lo envíes.",
+  "respuesta": "CORREO\n\n**Asunto:** 20% menos en Posada Demo Lumbre  \n**Saludo:** Hola, Alma.\n\nDisfruta **20 % de descuento** en alojamiento estándar en **Posada Demo Lumbre**.\n\n**Condiciones:** compra mínima de **S/ 300** y ahorro máximo de **S/ 100**. No incluye alimentación ni traslados. Válido del **1 al 30 de noviembre de 2026**, pagando presencialmente en Perú con **Crédito Horizonte**. Aplicable una vez por cliente adulto y campaña; no acumulable. Beneficio sujeto a disponibilidad de un cupo total de 100 beneficios.\n\n**Llamado a la acción:** Consulta las condiciones de la campaña.\n\n**Datos internos:**  \n- **client_id:** CLI-1001  \n- **ID de campaña:** LLM-33  \n- **Ficha comercial:** `2026-11.md`  \n- **Fuentes del manual:** [MAN-05, `manual_comunicacion.pdf`]; [MAN-06, `manual_comunicacion.pdf`]; [MAN-17, `manual_comunicacion.pdf`]",
+  "trace_id": "fe8a15d447a85ce977f2fe0754ddc03f",
+  "spans": [
+    {
+      "span": "invoke_agent CopilotoCampanas",
+      "id": "1dd0b03b2cd21e90",
+      "padre": "5dc1fae1978985df",
+      "ms": 11072.117,
+      "estado": "UNSET",
+      "inicio": 1797122489494253200,
+      "fin": 1797122500566369900,
+      "atributos": {}
+    },
+    {
+      "span": "agent.execution",
+      "id": "5dc1fae1978985df",
+      "padre": null,
+      "ms": 11072.117,
+      "estado": "OK",
+      "inicio": 1797122489494253200,
+      "fin": 1797122500566369900,
+      "atributos": {
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "gen_ai.request.model": "gpt-5.6-luna",
+        "agent.input.query": "ENCARGO de Marketing. Para el cliente del turno anterior, vuelve a consultar su perfil, busca las campañas de sus tres afinidades de noviembre de 2026 y elige la de hoteles. Consulta las directrices de comunicación para el asunto y redacta un correo breve con beneficio, mínimo, tope, restricciones y vigencia. Fuera del correo indica el client_id, ID de campaña y fuentes del manual. No lo envíes.",
+        "course.case": "04_integrado",
+        "agent.session.id": "3626b462-8d16-4f31-bd58-beb8a237c2b7",
+        "agent.memory.window": 4,
+        "agent.output.response": "CORREO\n\n**Asunto:** 20% menos en Posada Demo Lumbre  \n**Saludo:** Hola, Alma.\n\nDisfruta **20 % de descuento** en alojamiento estándar en **Posada Demo Lumbre**.\n\n**Condiciones:** compra mínima de **S/ 300** y ahorro máximo de **S/ 100**. No incluye alimentación ni traslados. Válido del **1 al 30 de noviembre de 2026**, pagando presencialmente en Perú con **Crédito Horizonte**. Aplicable una vez por cliente adulto y campaña; no acumulable. Beneficio sujeto a disponibilidad de un cupo total de 100 beneficios.\n\n**Llamado a la acción:** Consulta las condiciones de la campaña.\n\n**Datos internos:**  \n- **client_id:** CLI-1001  \n- **ID de campaña:** LLM-33  \n- **Ficha comercial:** `2026-11.md`  \n- **Fuentes del manual:** [MAN-05, `manual_comunicacion.pdf`]; [MAN-06, `manual_comunicacion.pdf`]; [MAN-17, `manual_comunicacion.pdf`]",
+        "agent.output.length": 833,
+        "gen_ai.usage.input_tokens": 6989,
+        "gen_ai.usage.output_tokens": 602,
+        "agent.tokens.total": 7591,
+        "agent.memory.antes": 6,
+        "agent.memory.despues": 4,
+        "agent.memory.excluidos": 2,
+        "agent.execution.status": "success",
+        "agent.execution.duration_ms": 11069.918
+      }
+    },
+    {
+      "span": "chat gpt-5.6-luna",
+      "id": "df2e3b6cc966cb46",
+      "padre": "1dd0b03b2cd21e90",
+      "ms": 2027.375,
+      "estado": "UNSET",
+      "inicio": 1797122489499608800,
+      "fin": 1797122491526984000,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "af6984f10c709c78",
+      "padre": "df2e3b6cc966cb46",
+      "ms": 2016.619,
+      "estado": "UNSET",
+      "inicio": 1797122489508354200,
+      "fin": 1797122491524973600,
+      "atributos": {}
+    },
+    {
+      "span": "tool.consultar_perfil",
+      "id": "b4eda2498fdf97c4",
+      "padre": "a6fc6117f0b123ee",
+      "ms": 253.322,
+      "estado": "OK",
+      "inicio": 1797122491528914200,
+      "fin": 1797122491782236100,
+      "atributos": {
+        "microsoft.gen_ai.main_agent.name": "CopilotoCampanas",
+        "microsoft.gen_ai.main_agent.id": "bdc66af1-b83b-45aa-9ad6-279c2860c15f",
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "tool.name": "consultar_perfil",
+        "tool.input.parameters": "{\"client_id\": \"CLI-1001\"}",
+        "tool.output.text": "{\"client_id\": \"CLI-1001\", \"nombre_de_pila\": \"Alma\", \"segmento\": \"Preferente\", \"productos\": [\"Crédito Horizonte\", \"Cuenta Sueldo\"], \"afinidades\": [{\"prioridad\": 1, \"categoria\": \"Viajes\", \"subcategorias\": [\"Hoteles\", \"Vuelos internacionales\"]}, {\"prioridad\": 2, \"categoria\": \"Tecnología\", \"subcategorias\": [\"Computadoras\", \"Smartphones\"]}, {\"prioridad\": 3, \"categoria\": \"Vehículos\", \"subcategorias\": [\"Mantenimiento\", \"Lavado\"]}]}",
+        "tool.output.length": 428,
+        "tool.output.state": "disponible",
+        "tool.status": "success",
+        "tool.duration_ms": 252.963
+      }
+    },
+    {
+      "span": "execute_tool consultar_perfil",
+      "id": "a6fc6117f0b123ee",
+      "padre": "1dd0b03b2cd21e90",
+      "ms": 253.322,
+      "estado": "UNSET",
+      "inicio": 1797122491528914200,
+      "fin": 1797122491782236100,
+      "atributos": {}
+    },
+    {
+      "span": "GET",
+      "id": "a21278b1d500deaf",
+      "padre": "b4eda2498fdf97c4",
+      "ms": 8.987,
+      "estado": "UNSET",
+      "inicio": 1797122491772040100,
+      "fin": 1797122491781026800,
+      "atributos": {}
+    },
+    {
+      "span": "chat gpt-5.6-luna",
+      "id": "0131a6cc35d961b8",
+      "padre": "1dd0b03b2cd21e90",
+      "ms": 2213.392,
+      "estado": "UNSET",
+      "inicio": 1797122491782236100,
+      "fin": 1797122493995627700,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "9684bb1514a4336e",
+      "padre": "0131a6cc35d961b8",
+      "ms": 2204.914,
+      "estado": "UNSET",
+      "inicio": 1797122491790713800,
+      "fin": 1797122493995627700,
+      "atributos": {}
+    },
+    {
+      "span": "tool.consultar_campanas",
+      "id": "5202b526d4023090",
+      "padre": "bb89161f6f6c90ef",
+      "ms": 269.374,
+      "estado": "OK",
+      "inicio": 1797122493995627700,
+      "fin": 1797122494265001500,
+      "atributos": {
+        "microsoft.gen_ai.main_agent.name": "CopilotoCampanas",
+        "microsoft.gen_ai.main_agent.id": "bdc66af1-b83b-45aa-9ad6-279c2860c15f",
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "tool.name": "consultar_campanas",
+        "tool.input.parameters": "{\"mes\": 11, \"anio\": 2026, \"afinidades\": [{\"categoria\": \"Viajes\", \"subcategorias\": [\"Hoteles\", \"Vuelos internacionales\"]}, {\"categoria\": \"Tecnología\", \"subcategorias\": [\"Computadoras\", \"Smartphones\"]}, {\"categoria\": \"Vehículos\", \"subcategorias\": [\"Mantenimiento\", \"Lavado\"]}]}",
+        "tool.output.text": "[{\"id\": \"LLM-33\", \"nombre\": \"Hoteles en Posada Demo Lumbre\", \"fuente\": \"2026-11.md\", \"Comercio\": \"Posada Demo Lumbre\", \"Categoría\": \"Viajes\", \"Subcategoría\": \"Hoteles\", \"Beneficio\": \"20 % de descuento\", \"Mecánica y restricciones\": \"Alojamiento estándar desde S/ 300. Ahorro máximo S/ 100. Alimentación y traslados excluidos.\", \"Inicio\": \"2026-11-01\", \"Fin\": \"2026-11-30\", \"Productos elegibles\": \"Crédito Horizonte, Crédito Cumbre\", \"Segmentos elegibles\": \"Preferente, Patrimonial\", \"Canal y territorio\": \"pago presencial en Perú.\", \"Aplicaciones\": \"una por cliente adulto y campaña. No acumulable.\", \"Disponibilidad\": \"cupo total sintético de 100 beneficios por campaña, sujeto a disponibilidad.\"}, {\"id\": \"LLM-34\", \"nombre\": \"Vuelos internacionales en Aerolínea Demo Cielo\", \"fuente\": \"2026-11.md\", \"Comercio\": \"Aerolínea Demo Cielo\", \"Categoría\": \"Viajes\", \"Subcategoría\": \"Vuelos internacionales\", \"Beneficio\": \"15 % de descuento\", \"Mecánica y restricciones\": \"Compra mínima S/ 800 y tope S/ 160. Solo tarifa base. Tasas y equipaje adicional excluidos.\", \"Inicio\": \"2026-11-01\", \"Fin\": \"2026-11-30\", \"Productos elegibles\": \"Crédito Horizonte, Crédito Cumbre\", \"Segmentos elegibles\": \"Preferente, Patrimonial\", \"Canal y territorio\": \"pago presencial en Perú.\", \"Aplicaciones\": \"una por cliente adulto y campaña. No acumulable.\", \"Disponibilidad\": \"cupo total sintético de 100 beneficios por campaña, sujeto a disponibilidad.\"}]",
+        "tool.output.length": 1429,
+        "tool.output.results_count": 2,
+        "tool.output.ids": [
+          "LLM-33",
+          "LLM-34"
+        ],
+        "tool.status": "success",
+        "tool.duration_ms": 269.293
+      }
+    },
+    {
+      "span": "execute_tool consultar_campanas",
+      "id": "bb89161f6f6c90ef",
+      "padre": "1dd0b03b2cd21e90",
+      "ms": 269.374,
+      "estado": "UNSET",
+      "inicio": 1797122493995627700,
+      "fin": 1797122494265001500,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "f787a655c047e384",
+      "padre": "5202b526d4023090",
+      "ms": 69.473,
+      "estado": "UNSET",
+      "inicio": 1797122494195528900,
+      "fin": 1797122494265001500,
+      "atributos": {}
+    },
+    {
+      "span": "rag.retrieval",
+      "id": "5ba3efefa3d641f2",
+      "padre": "0c0140584272fe9d",
+      "ms": 1198.942,
+      "estado": "OK",
+      "inicio": 1797122494195528900,
+      "fin": 1797122495394470800,
+      "atributos": {
+        "microsoft.gen_ai.main_agent.name": "CopilotoCampanas",
+        "microsoft.gen_ai.main_agent.id": "bdc66af1-b83b-45aa-9ad6-279c2860c15f",
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "rag.vector_db": "ChromaDB",
+        "rag.collection": "banco_llm_f184aaeebd7c5d919c39",
+        "rag.embedding_model": "text-embedding-3-small",
+        "rag.query.text": "Directrices para redactar un correo comercial breve: límite y conteo de caracteres del asunto, saludo, beneficio, condiciones, restricciones, vigencia y llamado a la acción.",
+        "rag.top_k": 4,
+        "rag.filter.category": "comunicacion",
+        "rag.retrieval.results_count": 4,
+        "rag.chunks.ids": [
+          "MAN-06",
+          "MAN-05",
+          "MAN-17",
+          "MAN-18"
+        ],
+        "rag.chunks.sources": [
+          "manual_comunicacion.pdf",
+          "manual_comunicacion.pdf",
+          "manual_comunicacion.pdf",
+          "manual_comunicacion.pdf"
+        ],
+        "rag.chunks.content": [
+          "Estructura del correo\nCriterio institucional\nOrdena el correo en asunto, saludo, propuesta, condiciones y llamada a la acción. El\nprimer párrafo debe identificar el comercio y el beneficio. Usa un solo llamado principal a\nla acción.\nAplicación en el correo\nCuando el usuario pide tres propuestas, redacta tres alternativas autónomas. Cada una\nconserva todas las condiciones esenciales para poder aprobarse por separado.\nCaso de Marketing\nUna campaña de útiles escolares se presenta por ocasión, por ahorro o por comercio. Las\ntres versiones deben conservar la compra mínima y la vigencia.\nRedacción d",
+          "Asunto y preencabezado\nCriterio institucional\nEl asunto comercial admite hasta 55 caracteres, incluidos espacios. El preencabezado\nadmite hasta 90 caracteres, incluidos espacios. Cada uno debe aportar información\ndistinta.\nAplicación en el correo\nAbre con el producto o la ocasión. Si el porcentaje depende de un máximo, el cuerpo\ndebe indicar el tope con claridad. Evita urgencia artificial y promesas incondicionales.\nCaso de Marketing\nMarketing presenta una campaña gastronómica. La primera versión repite el nombre del\ncomercio en ambos campos y deja la mecánica para el final.\nRedacción de refer",
+          "Llamado a la acción\nCriterio institucional\nUtiliza un solo llamado principal a la acción, redactado con un verbo y un objeto concreto.\nPara un correo informativo se admite «Consulta las condiciones de la campaña».\nAplicación en el correo\nSi la ficha no contiene un enlace aprobado, deja el llamado como texto o solicita el\ndestino al equipo responsable. No construyas enlaces a partir de un nombre de comercio.\nCaso de Marketing\nEn la revisión de una campaña por cupos, un borrador invita a activar el beneficio,\nreservar y pagar. Ninguna de esas acciones está documentada.\nRedacción de referencia\nCi",
+          "Combinación de promociones\nCriterio institucional\nReúne beneficios en una propuesta solo si cada uno conserva su comercio, fechas,\ncondiciones y fuente. Explica la no acumulación cuando corresponda.\nAplicación en el correo\nEn un correo con dos ofertas se recomienda un bloque independiente por cada una. Si no\nhay espacio para las condiciones mínimas, prepara versiones separadas.\nCaso de Marketing\nUna campaña de ropa y otra de audio comparten segmento y mes. Los topes de ahorro y\nlos mínimos de compra difieren.\nRedacción de referencia\nEstructura sugerida: primero el beneficio de ropa con sus con"
+        ],
+        "rag.chunks.distances": [
+          0.25144487619400024,
+          0.2931569814682007,
+          0.3087593913078308,
+          0.4023401141166687
+        ],
+        "rag.chunks.similarities": [
+          0.7485551238059998,
+          0.7068430185317993,
+          0.6912406086921692,
+          0.5976598858833313
+        ],
+        "rag.retrieval.similarity.average": 0.6860746592283249,
+        "rag.retrieval.similarity.max": 0.7485551238059998,
+        "rag.retrieval.distance.average": 0.3139253407716751,
+        "rag.retrieval.status": "success",
+        "rag.retrieval.duration_ms": 1188.615
+      }
+    },
+    {
+      "span": "tool.buscar_directrices",
+      "id": "0c0140584272fe9d",
+      "padre": "e7afe19eea860fa1",
+      "ms": 1198.942,
+      "estado": "OK",
+      "inicio": 1797122494195528900,
+      "fin": 1797122495394470800,
+      "atributos": {
+        "microsoft.gen_ai.main_agent.name": "CopilotoCampanas",
+        "microsoft.gen_ai.main_agent.id": "bdc66af1-b83b-45aa-9ad6-279c2860c15f",
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "tool.name": "buscar_directrices",
+        "tool.input.parameters": "{\"pregunta\": \"Directrices para redactar un correo comercial breve: límite y conteo de caracteres del asunto, saludo, beneficio, condiciones, restricciones, vigencia y llamado a la acción.\", \"categoria\": \"comunicacion\"}",
+        "tool.output.text": "[{\"id\": \"MAN-06\", \"text\": \"Estructura del correo\\nCriterio institucional\\nOrdena el correo en asunto, saludo, propuesta, condiciones y llamada a la acción. El\\nprimer párrafo debe identificar el comercio y el beneficio. Usa un solo llamado principal a\\nla acción.\\nAplicación en el correo\\nCuando el usuario pide tres propuestas, redacta tres alternativas autónomas. Cada una\\nconserva todas las condiciones esenciales para poder aprobarse por separado.\\nCaso de Marketing\\nUna campaña de útiles escolares se presenta por ocasión, por ahorro o por comercio. Las\\ntres versiones deben conservar la compra mínima y la vigencia.\\nRedacción de referencia\\nAsunto: Prepara tus útiles de este mes. Saludo: Hola, Alex. Propuesta: Presenta el\\nahorro autorizado. Cierre: Consulta las condiciones de la campaña.\\nControl de aprobación\\nRechaza borradores que dependan de leer otra alternativa para conocer el mínimo de\\ncompra o la tarjeta aplicable.\", \"metadata\": {\"fuente\": \"manual_comunicacion.pdf\", \"numero_chunk\": 6, \"categoria\": \"comunicacion\", \"titulo\": \"Estructura del correo\", \"pagina\": 8, \"version\": \"1.0\", \"tipo_documento\": \"manual\"}, \"distancia\": 0.25144487619400024}, {\"id\": \"MAN-05\", \"text\": \"Asunto y preencabezado\\nCriterio institucional\\nEl asunto comercial admite hasta 55 caracteres, incluidos espacios. El preencabezado\\nadmite hasta 90 caracteres, incluidos espacios. Cada uno debe aportar información\\ndistinta.\\nAplicación en el correo\\nAbre con el producto o la ocasión. Si el porcentaje depende de un máximo, el cuerpo\\ndebe indicar el tope con claridad. Evita urgencia artificial y promesas incondicionales.\\nCaso de Marketing\\nMarketing presenta una campaña gastronómica. La primera versión repite el nombre del\\ncomercio en ambos campos y deja la mecánica para el final.\\nRedacción",
+        "tool.output.length": 4572,
+        "tool.output.results_count": 4,
+        "tool.status": "success",
+        "tool.duration_ms": 1188.894
+      }
+    },
+    {
+      "span": "execute_tool buscar_directrices",
+      "id": "e7afe19eea860fa1",
+      "padre": "1dd0b03b2cd21e90",
+      "ms": 1199.575,
+      "estado": "UNSET",
+      "inicio": 1797122494195528900,
+      "fin": 1797122495395103700,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "58b406133bdceb61",
+      "padre": "1fb9ba857c77f5c0",
+      "ms": 1183.254,
+      "estado": "UNSET",
+      "inicio": 1797122494206526400,
+      "fin": 1797122495389780700,
+      "atributos": {}
+    },
+    {
+      "span": "embeddings text-embedding-3-small",
+      "id": "1fb9ba857c77f5c0",
+      "padre": "5ba3efefa3d641f2",
+      "ms": 1184.031,
+      "estado": "UNSET",
+      "inicio": 1797122494206526400,
+      "fin": 1797122495390557000,
+      "atributos": {}
+    },
+    {
+      "span": "chat gpt-5.6-luna",
+      "id": "99368802025c68f9",
+      "padre": "1dd0b03b2cd21e90",
+      "ms": 5171.266,
+      "estado": "UNSET",
+      "inicio": 1797122495395103700,
+      "fin": 1797122500566369900,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "1236b486ed1c0107",
+      "padre": "99368802025c68f9",
+      "ms": 5144.415,
+      "estado": "UNSET",
+      "inicio": 1797122495413432600,
+      "fin": 1797122500557847500,
+      "atributos": {}
+    }
+  ],
+  "controles": {
+    "Respuesta y estado": true,
+    "Herramientas": true,
+    "Jerarquía": true,
+    "RAG anidado": true,
+    "Fragmentos": true,
+    "Memoria": true,
+    "Compactación": true,
+    "Ficha y correo": true
+  }
+}
