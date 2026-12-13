@@ -1,0 +1,134 @@
+{
+  "caso": "03_tool",
+  "pregunta": "Consulta CLI-1001. ¿Cuál es su segmento y cuáles son sus tres categorías principales, en orden?",
+  "respuesta": "CAMPAÑA\n\nCLI-1001 pertenece al segmento **Preferente**. Sus tres categorías principales, en orden, son:\n\n1. **Viajes**\n2. **Tecnología**\n3. **Vehículos**",
+  "trace_id": "79a5b4984829b32fc7dea3fc84b26f6a",
+  "spans": [
+    {
+      "span": "invoke_agent CopilotoCampanas",
+      "id": "bc18248e702beb96",
+      "padre": "3bfe1603ab63d729",
+      "ms": 3029.515,
+      "estado": "UNSET",
+      "inicio": 1797122486431904800,
+      "fin": 1797122489461419700,
+      "atributos": {}
+    },
+    {
+      "span": "agent.execution",
+      "id": "3bfe1603ab63d729",
+      "padre": null,
+      "ms": 3029.515,
+      "estado": "OK",
+      "inicio": 1797122486431904800,
+      "fin": 1797122489461419700,
+      "atributos": {
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "gen_ai.request.model": "gpt-5.6-luna",
+        "agent.input.query": "Consulta CLI-1001. ¿Cuál es su segmento y cuáles son sus tres categorías principales, en orden?",
+        "course.case": "03_tool",
+        "agent.session.id": "3626b462-8d16-4f31-bd58-beb8a237c2b7",
+        "agent.memory.window": 4,
+        "agent.output.response": "CAMPAÑA\n\nCLI-1001 pertenece al segmento **Preferente**. Sus tres categorías principales, en orden, son:\n\n1. **Viajes**\n2. **Tecnología**\n3. **Vehículos**",
+        "agent.output.length": 153,
+        "gen_ai.usage.input_tokens": 2982,
+        "gen_ai.usage.output_tokens": 84,
+        "agent.tokens.total": 3066,
+        "agent.memory.antes": 6,
+        "agent.memory.despues": 4,
+        "agent.memory.excluidos": 2,
+        "agent.execution.status": "success",
+        "agent.execution.duration_ms": 3033.601
+      }
+    },
+    {
+      "span": "chat gpt-5.6-luna",
+      "id": "f21dc179207c8036",
+      "padre": "bc18248e702beb96",
+      "ms": 1391.915,
+      "estado": "UNSET",
+      "inicio": 1797122486432759300,
+      "fin": 1797122487824674000,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "81856557b852a9a8",
+      "padre": "f21dc179207c8036",
+      "ms": 1385.563,
+      "estado": "UNSET",
+      "inicio": 1797122486439111100,
+      "fin": 1797122487824674000,
+      "atributos": {}
+    },
+    {
+      "span": "tool.consultar_perfil",
+      "id": "17916f54f02ce4e3",
+      "padre": "bfef21dc29da76b3",
+      "ms": 299.755,
+      "estado": "OK",
+      "inicio": 1797122487830295400,
+      "fin": 1797122488130050600,
+      "atributos": {
+        "microsoft.gen_ai.main_agent.name": "CopilotoCampanas",
+        "microsoft.gen_ai.main_agent.id": "bdc66af1-b83b-45aa-9ad6-279c2860c15f",
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "tool.name": "consultar_perfil",
+        "tool.input.parameters": "{\"client_id\": \"CLI-1001\"}",
+        "tool.output.text": "{\"client_id\": \"CLI-1001\", \"nombre_de_pila\": \"Alma\", \"segmento\": \"Preferente\", \"productos\": [\"Crédito Horizonte\", \"Cuenta Sueldo\"], \"afinidades\": [{\"prioridad\": 1, \"categoria\": \"Viajes\", \"subcategorias\": [\"Hoteles\", \"Vuelos internacionales\"]}, {\"prioridad\": 2, \"categoria\": \"Tecnología\", \"subcategorias\": [\"Computadoras\", \"Smartphones\"]}, {\"prioridad\": 3, \"categoria\": \"Vehículos\", \"subcategorias\": [\"Mantenimiento\", \"Lavado\"]}]}",
+        "tool.output.length": 428,
+        "tool.output.state": "disponible",
+        "tool.status": "success",
+        "tool.duration_ms": 301.711
+      }
+    },
+    {
+      "span": "execute_tool consultar_perfil",
+      "id": "bfef21dc29da76b3",
+      "padre": "bc18248e702beb96",
+      "ms": 299.755,
+      "estado": "UNSET",
+      "inicio": 1797122487830295400,
+      "fin": 1797122488130050600,
+      "atributos": {}
+    },
+    {
+      "span": "GET",
+      "id": "dad71a0200fbf0f5",
+      "padre": "17916f54f02ce4e3",
+      "ms": 87.363,
+      "estado": "UNSET",
+      "inicio": 1797122488042687400,
+      "fin": 1797122488130050600,
+      "atributos": {}
+    },
+    {
+      "span": "chat gpt-5.6-luna",
+      "id": "06bd7337308041b5",
+      "padre": "bc18248e702beb96",
+      "ms": 1331.369,
+      "estado": "UNSET",
+      "inicio": 1797122488130050600,
+      "fin": 1797122489461419700,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "64d74fe92d1e0516",
+      "padre": "06bd7337308041b5",
+      "ms": 1313.792,
+      "estado": "UNSET",
+      "inicio": 1797122488141038500,
+      "fin": 1797122489454830000,
+      "atributos": {}
+    }
+  ],
+  "controles": {
+    "Respuesta y estado": true,
+    "Herramientas": true,
+    "Jerarquía": true,
+    "Perfil": true
+  }
+}

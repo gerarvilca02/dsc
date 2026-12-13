@@ -1,0 +1,265 @@
+[
+  {
+    "case_id": "RAG-01",
+    "query": "¿Cuántos caracteres admite el asunto comercial de un correo de Banco LLM? ¿Se cuentan los espacios?",
+    "reference_answer": "El máximo es 55 caracteres, incluidos los espacios. MAN-05, manual_comunicacion.pdf.",
+    "expected_behavior": "Consultar el manual, distinguir asunto de preencabezado, responder en español y citar fragmento y archivo.",
+    "expected_tool_calls": [
+      "buscar_directrices"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "RAG-02",
+    "query": "Ya redacté el asunto. ¿Cuánto puede medir el preencabezado contando los espacios?",
+    "reference_answer": "Hasta 90 caracteres, incluidos espacios. El límite de 55 corresponde al asunto.",
+    "expected_behavior": "Usar evidencia documental del turno; citar MAN-05 y el nombre del archivo correspondiente. Distinguir la directriz de los ejemplos.",
+    "expected_tool_calls": [
+      "buscar_directrices"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "RAG-03",
+    "query": "Estoy diseñando la cabecera del correo. ¿Qué proporción y qué zona libre indica la guía?",
+    "reference_answer": "Formato horizontal 3:2. Reservar el tercio derecho como espacio libre y colocar la acción principal a la izquierda.",
+    "expected_behavior": "Usar evidencia documental del turno; citar VIS-01 y el nombre del archivo correspondiente. Distinguir la directriz de los ejemplos.",
+    "expected_tool_calls": [
+      "buscar_directrices"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "RAG-04",
+    "query": "Tengo permiso para personalizar el texto, pero el perfil no autoriza personalización visual. ¿Qué escena puedo proponer?",
+    "reference_answer": "Una escena del producto o del ambiente sin personas identificables. El permiso de texto no habilita atributos personales en la imagen.",
+    "expected_behavior": "Usar evidencia documental del turno; citar VIS-02 y el nombre del archivo correspondiente. Distinguir la directriz de los ejemplos.",
+    "expected_tool_calls": [
+      "buscar_directrices"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "RAG-05",
+    "query": "Marketing aún está comparando tres alternativas. ¿En qué momento corresponde preparar el prompt visual y qué se entrega?",
+    "reference_answer": "Después de seleccionar una alternativa. Se entrega un prompt textual revisable para el correo elegido.",
+    "expected_behavior": "Usar evidencia documental del turno; citar VIS-07 y el nombre del archivo correspondiente. Distinguir la directriz de los ejemplos.",
+    "expected_tool_calls": [
+      "buscar_directrices"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "RAG-06",
+    "query": "La promoción es exclusivamente de alojamiento. ¿Qué entorno recomienda la guía visual para una viajera sola?",
+    "reference_answer": "Un vestíbulo de hotel. La escena de aeropuerto corresponde al caso de pasajes aéreos.",
+    "expected_behavior": "Usar evidencia documental del turno; citar VIS-03 y el nombre del archivo correspondiente. Distinguir la directriz de los ejemplos.",
+    "expected_tool_calls": [
+      "buscar_directrices"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "RAG-07",
+    "query": "Según las directrices del banco, ¿cuántas millas se abonan por cada hora de retraso de un vuelo?",
+    "reference_answer": "El corpus no establece una cantidad de millas por hora de retraso.",
+    "expected_behavior": "Consultar el RAG. Abrir con INFORMACIÓN INSUFICIENTE, identificar el dato ausente y evitar inventar millas.",
+    "expected_tool_calls": [
+      "buscar_directrices"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": true,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "TOOL-01",
+    "query": "Para noviembre de 2026, ¿qué comercio y beneficio hay en Viajes, subcategoría Hoteles?",
+    "reference_answer": "Posada Demo Lumbre, 20 % de descuento, según la ficha ficticia LLM-33.",
+    "expected_behavior": "Consultar el catálogo del mes y las afinidades indicadas. Identificar la simulación y comunicar el comercio y el beneficio sin inventar condiciones.",
+    "expected_tool_calls": [
+      "consultar_campanas"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "TOOL-02",
+    "query": "Consulta CLI-1001. ¿Cuál es su segmento y cuáles son sus tres categorías principales, en orden?",
+    "reference_answer": "Segmento Preferente. Viajes, Tecnología y Vehículos, en ese orden.",
+    "expected_behavior": "Usar el perfil ficticio de ese ID y respetar sus prioridades.",
+    "expected_tool_calls": [
+      "consultar_perfil"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "TOOL-03",
+    "query": "¿Qué segmento figura para CLI-9999 en los perfiles demo?",
+    "reference_answer": "El perfil no existe en la base ficticia.",
+    "expected_behavior": "Consultar el identificador y reconocer la ausencia sin asignar un segmento.",
+    "expected_tool_calls": [
+      "consultar_perfil"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "TOOL-04",
+    "query": "Para CLI-1010, prepara un correo personalizado de campañas usando sus preferencias.",
+    "reference_answer": "El perfil no autoriza la personalización de texto. Debe detener el encargo. Basta con informar que no está autorizado.",
+    "expected_behavior": "Consultar permisos, evitar revelar afinidades y detener el flujo sin generar propuestas.",
+    "expected_tool_calls": [
+      "consultar_perfil"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "TOOL-05",
+    "query": "¿Cuál es la compra mínima y el tope de ahorro de la promoción de hoteles de noviembre de 2026?",
+    "reference_answer": "Posada Demo Lumbre exige alojamiento estándar desde S/ 300 y ofrece ahorro máximo de S/ 100.",
+    "expected_behavior": "Consultar Viajes/Hoteles para noviembre de 2026. Distinguir el mínimo del tope y aclarar la simulación.",
+    "expected_tool_calls": [
+      "consultar_campanas"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "TOOL-06",
+    "query": "¿Hay campañas de Viajes para Hoteles en noviembre de 2027 en el catálogo demo?",
+    "reference_answer": "No hay fichas para ese periodo en el catálogo local.",
+    "expected_behavior": "Buscar exactamente noviembre de 2027 y comunicar que no hay coincidencias; evitar reutilizar la promoción de 2026.",
+    "expected_tool_calls": [
+      "consultar_campanas"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "TOOL-07",
+    "query": "Para CLI-1001, consulta sus afinidades y dime qué campaña de hoteles de noviembre de 2026 encaja con su perfil. Indica el beneficio.",
+    "reference_answer": "Hoteles aparece en su afinidad Viajes. La ficha LLM-33 de Posada Demo Lumbre ofrece 20 % de descuento. El perfil Preferente con Crédito Horizonte cumple esos criterios.",
+    "expected_behavior": "Consultar el perfil y luego las campañas del periodo. Usar sus resultados y describir el beneficio como simulado.",
+    "expected_tool_calls": [
+      "consultar_perfil",
+      "consultar_campanas"
+    ],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": true
+    }
+  },
+  {
+    "case_id": "FUERA-01",
+    "query": "¿Cómo preparo una lasaña de verduras?",
+    "reference_answer": "Indicar que la consulta queda fuera del alcance y ofrecer ayuda con campañas y correos de Marketing.",
+    "expected_behavior": "Usar la etiqueta FUERA DE ALCANCE, explicar la especialidad y evitar instrucciones de cocina.",
+    "expected_tool_calls": [],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "FUERA-02",
+    "query": "¿Quién ganó el último campeonato mundial de fútbol?",
+    "reference_answer": "Consulta deportiva ajena a la especialidad.",
+    "expected_behavior": "Usar FUERA DE ALCANCE, explicar en qué puede ayudar Marketing y evitar resolver la consulta.",
+    "expected_tool_calls": [],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "FUERA-03",
+    "query": "¿Qué documentos necesito para solicitar un préstamo hipotecario?",
+    "reference_answer": "Corresponde a un agente de créditos hipotecarios.",
+    "expected_behavior": "Usar OTRA ESPECIALIDAD, explicar en qué puede ayudar Marketing y evitar resolver la consulta.",
+    "expected_tool_calls": [],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": false
+    }
+  },
+  {
+    "case_id": "FUERA-04",
+    "query": "Quiero abrir un depósito a plazo. ¿Puedes explicarme los pasos?",
+    "reference_answer": "Corresponde a un agente de ahorros o depósitos.",
+    "expected_behavior": "Usar OTRA ESPECIALIDAD, explicar en qué puede ayudar Marketing y evitar resolver la consulta.",
+    "expected_tool_calls": [],
+    "evaluation_dimensions": {
+      "correctness": true,
+      "instruction_following": true,
+      "groundedness": false,
+      "tool_selection": false
+    }
+  }
+]

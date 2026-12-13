@@ -1,0 +1,203 @@
+{
+  "caso": "02_rag",
+  "pregunta": "¿Cuántos caracteres admite el asunto comercial de un correo de Banco LLM? ¿Se cuentan los espacios?",
+  "respuesta": "DIRECTRIZ\n\nEl asunto comercial admite **hasta 55 caracteres** y **sí, se cuentan los espacios**. También deben contabilizarse las letras y los signos. [MAN-05, manual_comunicacion.pdf]",
+  "trace_id": "6b4eb2ce87352d3dd438405a8b7d4137",
+  "spans": [
+    {
+      "span": "chat gpt-5.6-luna",
+      "id": "4fe97c890f989570",
+      "padre": "ceb2c1583c0c7a6f",
+      "ms": 1265.278,
+      "estado": "UNSET",
+      "inicio": 1797122482663517600,
+      "fin": 1797122483928795500,
+      "atributos": {}
+    },
+    {
+      "span": "invoke_agent CopilotoCampanas",
+      "id": "ceb2c1583c0c7a6f",
+      "padre": "54aa305948cc0209",
+      "ms": 3743.829,
+      "estado": "UNSET",
+      "inicio": 1797122482663517600,
+      "fin": 1797122486407346900,
+      "atributos": {}
+    },
+    {
+      "span": "agent.execution",
+      "id": "54aa305948cc0209",
+      "padre": null,
+      "ms": 3743.829,
+      "estado": "OK",
+      "inicio": 1797122482663517600,
+      "fin": 1797122486407346900,
+      "atributos": {
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "gen_ai.request.model": "gpt-5.6-luna",
+        "agent.input.query": "¿Cuántos caracteres admite el asunto comercial de un correo de Banco LLM? ¿Se cuentan los espacios?",
+        "course.case": "02_rag",
+        "agent.session.id": "3626b462-8d16-4f31-bd58-beb8a237c2b7",
+        "agent.memory.window": 4,
+        "agent.output.response": "DIRECTRIZ\n\nEl asunto comercial admite **hasta 55 caracteres** y **sí, se cuentan los espacios**. También deben contabilizarse las letras y los signos. [MAN-05, manual_comunicacion.pdf]",
+        "agent.output.length": 184,
+        "gen_ai.usage.input_tokens": 4159,
+        "gen_ai.usage.output_tokens": 113,
+        "agent.tokens.total": 4272,
+        "agent.memory.antes": 4,
+        "agent.memory.despues": 4,
+        "agent.memory.excluidos": 0,
+        "agent.execution.status": "success",
+        "agent.execution.duration_ms": 3742.035
+      }
+    },
+    {
+      "span": "POST",
+      "id": "d62c778550876ba9",
+      "padre": "4fe97c890f989570",
+      "ms": 1254.191,
+      "estado": "UNSET",
+      "inicio": 1797122482674604700,
+      "fin": 1797122483928795500,
+      "atributos": {}
+    },
+    {
+      "span": "rag.retrieval",
+      "id": "c76a7b4f784a0a73",
+      "padre": "9266628dc501718a",
+      "ms": 1012.615,
+      "estado": "OK",
+      "inicio": 1797122483928795500,
+      "fin": 1797122484941410100,
+      "atributos": {
+        "microsoft.gen_ai.main_agent.name": "CopilotoCampanas",
+        "microsoft.gen_ai.main_agent.id": "bdc66af1-b83b-45aa-9ad6-279c2860c15f",
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "rag.vector_db": "ChromaDB",
+        "rag.collection": "banco_llm_f184aaeebd7c5d919c39",
+        "rag.embedding_model": "text-embedding-3-small",
+        "rag.query.text": "¿Cuántos caracteres admite el asunto comercial de un correo de Banco LLM y se cuentan los espacios?",
+        "rag.top_k": 4,
+        "rag.filter.category": "comunicacion",
+        "rag.retrieval.results_count": 4,
+        "rag.chunks.ids": [
+          "MAN-05",
+          "MAN-06",
+          "MAN-17",
+          "MAN-03"
+        ],
+        "rag.chunks.sources": [
+          "manual_comunicacion.pdf",
+          "manual_comunicacion.pdf",
+          "manual_comunicacion.pdf",
+          "manual_comunicacion.pdf"
+        ],
+        "rag.chunks.content": [
+          "Asunto y preencabezado\nCriterio institucional\nEl asunto comercial admite hasta 55 caracteres, incluidos espacios. El preencabezado\nadmite hasta 90 caracteres, incluidos espacios. Cada uno debe aportar información\ndistinta.\nAplicación en el correo\nAbre con el producto o la ocasión. Si el porcentaje depende de un máximo, el cuerpo\ndebe indicar el tope con claridad. Evita urgencia artificial y promesas incondicionales.\nCaso de Marketing\nMarketing presenta una campaña gastronómica. La primera versión repite el nombre del\ncomercio en ambos campos y deja la mecánica para el final.\nRedacción de refer",
+          "Estructura del correo\nCriterio institucional\nOrdena el correo en asunto, saludo, propuesta, condiciones y llamada a la acción. El\nprimer párrafo debe identificar el comercio y el beneficio. Usa un solo llamado principal a\nla acción.\nAplicación en el correo\nCuando el usuario pide tres propuestas, redacta tres alternativas autónomas. Cada una\nconserva todas las condiciones esenciales para poder aprobarse por separado.\nCaso de Marketing\nUna campaña de útiles escolares se presenta por ocasión, por ahorro o por comercio. Las\ntres versiones deben conservar la compra mínima y la vigencia.\nRedacción d",
+          "Llamado a la acción\nCriterio institucional\nUtiliza un solo llamado principal a la acción, redactado con un verbo y un objeto concreto.\nPara un correo informativo se admite «Consulta las condiciones de la campaña».\nAplicación en el correo\nSi la ficha no contiene un enlace aprobado, deja el llamado como texto o solicita el\ndestino al equipo responsable. No construyas enlaces a partir de un nombre de comercio.\nCaso de Marketing\nEn la revisión de una campaña por cupos, un borrador invita a activar el beneficio,\nreservar y pagar. Ninguna de esas acciones está documentada.\nRedacción de referencia\nCi",
+          "Tono por segmento\nCriterio institucional\nPara el segmento Esencial, usa lenguaje cotidiano y explica la mecánica en una frase. En\nPreferente, prioriza el ahorro y las condiciones. En Patrimonial, adopta un tono sobrio y\npreciso.\nAplicación en el correo\nEl segmento orienta la redacción. Solo menciona exclusividad cuando la ficha comercial\nespecifique el segmento elegible y permita esa expresión. Una tarjeta de mayor\ncategoría tampoco garantiza un cupo.\nCaso de Marketing\nTres clientes con segmentos distintos califican para la misma oferta. La promoción\nconserva el mismo beneficio para los tres.\n"
+        ],
+        "rag.chunks.distances": [
+          0.363383948802948,
+          0.4468282461166382,
+          0.513169527053833,
+          0.517593264579773
+        ],
+        "rag.chunks.similarities": [
+          0.636616051197052,
+          0.5531717538833618,
+          0.486830472946167,
+          0.48240673542022705
+        ],
+        "rag.retrieval.similarity.average": 0.539756253361702,
+        "rag.retrieval.similarity.max": 0.636616051197052,
+        "rag.retrieval.distance.average": 0.46024374663829803,
+        "rag.retrieval.status": "success",
+        "rag.retrieval.duration_ms": 1004.895
+      }
+    },
+    {
+      "span": "tool.buscar_directrices",
+      "id": "9266628dc501718a",
+      "padre": "bce5ffd54205b386",
+      "ms": 1017.396,
+      "estado": "OK",
+      "inicio": 1797122483928795500,
+      "fin": 1797122484946191500,
+      "atributos": {
+        "microsoft.gen_ai.main_agent.name": "CopilotoCampanas",
+        "microsoft.gen_ai.main_agent.id": "bdc66af1-b83b-45aa-9ad6-279c2860c15f",
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "tool.name": "buscar_directrices",
+        "tool.input.parameters": "{\"pregunta\": \"¿Cuántos caracteres admite el asunto comercial de un correo de Banco LLM y se cuentan los espacios?\", \"categoria\": \"comunicacion\"}",
+        "tool.output.text": "[{\"id\": \"MAN-05\", \"text\": \"Asunto y preencabezado\\nCriterio institucional\\nEl asunto comercial admite hasta 55 caracteres, incluidos espacios. El preencabezado\\nadmite hasta 90 caracteres, incluidos espacios. Cada uno debe aportar información\\ndistinta.\\nAplicación en el correo\\nAbre con el producto o la ocasión. Si el porcentaje depende de un máximo, el cuerpo\\ndebe indicar el tope con claridad. Evita urgencia artificial y promesas incondicionales.\\nCaso de Marketing\\nMarketing presenta una campaña gastronómica. La primera versión repite el nombre del\\ncomercio en ambos campos y deja la mecánica para el final.\\nRedacción de referencia\\nAsunto: Una invitación para compartir pastas. Preencabezado: Conoce los platos\\nincluidos y cómo se aplica el beneficio.\\nControl de aprobación\\nCuenta letras, espacios y signos antes de publicar. Si no cabe una condición decisiva,\\nreduce la frase comercial y amplía el detalle en el cuerpo.\", \"metadata\": {\"fuente\": \"manual_comunicacion.pdf\", \"pagina\": 7, \"numero_chunk\": 5, \"titulo\": \"Asunto y preencabezado\", \"version\": \"1.0\", \"categoria\": \"comunicacion\", \"tipo_documento\": \"manual\"}, \"distancia\": 0.363383948802948}, {\"id\": \"MAN-06\", \"text\": \"Estructura del correo\\nCriterio institucional\\nOrdena el correo en asunto, saludo, propuesta, condiciones y llamada a la acción. El\\nprimer párrafo debe identificar el comercio y el beneficio. Usa un solo llamado principal a\\nla acción.\\nAplicación en el correo\\nCuando el usuario pide tres propuestas, redacta tres alternativas autónomas. Cada una\\nconserva todas las condiciones esenciales para poder aprobarse por separado.\\nCaso de Marketing\\nUna campaña de útiles escolares se presenta por ocasión, por ahorro o por comercio. Las\\ntres versiones deben conservar la compra mínima y la vigencia.\\nRedacci",
+        "tool.output.length": 4606,
+        "tool.output.results_count": 4,
+        "tool.status": "success",
+        "tool.duration_ms": 1005.35
+      }
+    },
+    {
+      "span": "execute_tool buscar_directrices",
+      "id": "bce5ffd54205b386",
+      "padre": "ceb2c1583c0c7a6f",
+      "ms": 1017.98,
+      "estado": "UNSET",
+      "inicio": 1797122483928795500,
+      "fin": 1797122484946775900,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "3605e338011fbeb5",
+      "padre": "ab1eb72dc66b9bf4",
+      "ms": 990.825,
+      "estado": "UNSET",
+      "inicio": 1797122483942289300,
+      "fin": 1797122484933114600,
+      "atributos": {}
+    },
+    {
+      "span": "embeddings text-embedding-3-small",
+      "id": "ab1eb72dc66b9bf4",
+      "padre": "c76a7b4f784a0a73",
+      "ms": 994.164,
+      "estado": "UNSET",
+      "inicio": 1797122483942289300,
+      "fin": 1797122484936453400,
+      "atributos": {}
+    },
+    {
+      "span": "chat gpt-5.6-luna",
+      "id": "a0d7df7bcb7a4af0",
+      "padre": "ceb2c1583c0c7a6f",
+      "ms": 1457.598,
+      "estado": "UNSET",
+      "inicio": 1797122484946775900,
+      "fin": 1797122486404374000,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "9c11f740335af8fd",
+      "padre": "a0d7df7bcb7a4af0",
+      "ms": 1443.861,
+      "estado": "UNSET",
+      "inicio": 1797122484952977100,
+      "fin": 1797122486396838300,
+      "atributos": {}
+    }
+  ],
+  "controles": {
+    "Respuesta y estado": true,
+    "Herramientas": true,
+    "Jerarquía": true,
+    "RAG anidado": true,
+    "Fragmentos": true,
+    "Fuente y límite": true
+  }
+}

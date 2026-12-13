@@ -1,0 +1,72 @@
+{
+  "caso": "01_agente",
+  "pregunta": "El alias interno de este encargo de Marketing es Faro Azul. Confirma el alias en una frase sin consultar herramientas.",
+  "respuesta": "ACLARACIÓN\n\nEl alias interno de este encargo es **Faro Azul**.",
+  "trace_id": "e6f7cd1a747bee0f5e2200244685e3f9",
+  "spans": [
+    {
+      "span": "invoke_agent CopilotoCampanas",
+      "id": "524aae1ea90929f4",
+      "padre": "ac588dd658083073",
+      "ms": 3136.865,
+      "estado": "UNSET",
+      "inicio": 1797122478712694800,
+      "fin": 1797122481849560200,
+      "atributos": {}
+    },
+    {
+      "span": "agent.execution",
+      "id": "ac588dd658083073",
+      "padre": null,
+      "ms": 3136.865,
+      "estado": "OK",
+      "inicio": 1797122478712694800,
+      "fin": 1797122481849560200,
+      "atributos": {
+        "course.team": "GRUPO_01",
+        "gen_ai.agent.name": "CopilotoCampanas",
+        "gen_ai.request.model": "gpt-5.6-luna",
+        "agent.input.query": "El alias interno de este encargo de Marketing es Faro Azul. Confirma el alias en una frase sin consultar herramientas.",
+        "course.case": "01_agente",
+        "agent.session.id": "3626b462-8d16-4f31-bd58-beb8a237c2b7",
+        "agent.memory.window": 4,
+        "agent.output.response": "ACLARACIÓN\n\nEl alias interno de este encargo es **Faro Azul**.",
+        "agent.output.length": 62,
+        "gen_ai.usage.input_tokens": 1268,
+        "gen_ai.usage.output_tokens": 22,
+        "agent.tokens.total": 1290,
+        "agent.memory.antes": 2,
+        "agent.memory.despues": 2,
+        "agent.memory.excluidos": 0,
+        "agent.execution.status": "success",
+        "agent.execution.duration_ms": 3136.595
+      }
+    },
+    {
+      "span": "chat gpt-5.6-luna",
+      "id": "062c38f37bb7972a",
+      "padre": "524aae1ea90929f4",
+      "ms": 3117.458,
+      "estado": "UNSET",
+      "inicio": 1797122478731092600,
+      "fin": 1797122481848550700,
+      "atributos": {}
+    },
+    {
+      "span": "POST",
+      "id": "22f8ed69ecf5faf3",
+      "padre": "062c38f37bb7972a",
+      "ms": 1820.178,
+      "estado": "UNSET",
+      "inicio": 1797122479912923300,
+      "fin": 1797122481733101600,
+      "atributos": {}
+    }
+  ],
+  "controles": {
+    "Respuesta y estado": true,
+    "Herramientas": true,
+    "Jerarquía": true,
+    "Alias": true
+  }
+}
